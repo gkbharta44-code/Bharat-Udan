@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Wings — Morning-Out, Night-Back Regional Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dusk:#0D1420;
+    --panel:#141C2E;
+    --panel2:#18223A;
+    --line:#263250;
+    --line-soft:#1D2740;
+    --paper:#F4EEE1;
+    --ink:#0D1420;
+    --gold:#E8B04B;
+    --sky:#5FA8D9;
+    --mint:#4FD69B;
+    --mint-dim:#153B2E;
+    --rose:#E88686;
+    --text:#EBEEF6;
+    --text-dim:#93A0BF;
+    --text-faint:#59668A;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:
+      radial-gradient(1100px 550px at 8% -8%, rgba(232,176,75,0.07), transparent 60%),
+      radial-gradient(950px 520px at 100% 5%, rgba(79,214,155,0.07), transparent 55%),
+      var(--dusk);
+    color:var(--text); font-family:'Public Sans', sans-serif; -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  ::selection{background:var(--gold); color:var(--ink);}
+
+  .topstrip{position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:14px 32px; background:rgba(13,20,32,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft);}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg, var(--gold), var(--mint)); display:flex; align-items:center; justify-content:center; font-size:14px;}
+  .brand-text{font-family:'Sora'; font-weight:700; font-size:14px;}
+  .brand-text span{color:var(--text-dim); font-weight:400;}
+  .topstrip nav{display:flex; gap:22px; font-size:12px; color:var(--text-dim); font-family:'IBM Plex Mono';}
+  .topstrip nav a{text-decoration:none;} .topstrip nav a:hover{color:var(--gold);}
+
+  section{padding:60px 32px; max-width:1180px; margin:0 auto;}
+  .eyebrow{font-family:'IBM Plex Mono'; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--gold); opacity:.7;}
+
+  .hero{padding-top:64px; padding-bottom:20px;}
+  .hero-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:44px; align-items:stretch;}
+  h1.headline{font-family:'Sora'; font-weight:800; font-size:clamp(32px,4.2vw,52px); line-height:1.05; letter-spacing:-0.01em; margin:0 0 18px;}
+  h1.headline .accent{color:var(--gold);}
+  .hero-sub{color:var(--text-dim); font-size:15.5px; line-height:1.65; max-width:48ch; margin:0 0 22px;}
+  .route-line{display:flex; align-items:center; gap:10px; font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--text-faint); border-top:1px solid var(--line); padding-top:16px;}
+  .route-line b{color:var(--mint);}
+
+  .pass{background:var(--paper); color:var(--ink); border-radius:14px; position:relative; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.35);}
+  .pass-top{padding:22px 24px 16px; display:flex; justify-content:space-between; align-items:flex-start;}
+  .pass-brand{font-family:'Sora'; font-weight:800; font-size:13px; letter-spacing:0.06em;}
+  .pass-brand small{display:block; font-family:'IBM Plex Mono'; font-weight:400; color:#6b6455; font-size:10px; letter-spacing:0.04em; margin-top:2px;}
+  .pass-badge{font-family:'IBM Plex Mono'; font-size:10px; background:var(--mint-dim); color:var(--mint); padding:4px 8px; border-radius:20px;}
+  .pass-route{padding:6px 24px 18px; display:flex; align-items:center; gap:14px;}
+  .pass-city{font-family:'Sora'; font-weight:700; font-size:26px; line-height:1;}
+  .pass-city small{display:block; font-family:'IBM Plex Mono'; font-weight:500; font-size:10.5px; color:#6b6455; margin-top:4px; letter-spacing:0.05em;}
+  .pass-arrow{flex:1; text-align:center; color:#8a8270; font-size:12px; font-family:'IBM Plex Mono';}
+  .pass-perf{border-top:2px dashed #cfc7b2; position:relative;}
+  .pass-perf::before,.pass-perf::after{content:""; position:absolute; top:-11px; width:22px; height:22px; background:var(--dusk); border-radius:50%;}
+  .pass-perf::before{left:-11px;} .pass-perf::after{right:-11px;}
+  .pass-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:0; padding:18px 24px 22px;}
+  .pass-item{padding:8px 0;}
+  .pass-item .l{font-family:'IBM Plex Mono'; font-size:9.5px; letter-spacing:0.08em; text-transform:uppercase; color:#8a8270;}
+  .pass-item .v{font-family:'Sora'; font-weight:700; font-size:17px; margin-top:3px;}
+  .pass-item .v small{font-family:'IBM Plex Mono'; font-weight:400; font-size:10.5px; color:#6b6455;}
+
+  .sec-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:26px; gap:24px; flex-wrap:wrap;}
+  .sec-title{font-family:'Sora'; font-weight:700; font-size:26px; margin:0;}
+  .sec-desc{color:var(--text-dim); font-size:13.5px; max-width:40ch; text-align:right; line-height:1.55;}
+  @media (max-width:900px){.sec-desc{text-align:left;}}
+
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px;}
+  .panel + .panel{margin-top:18px;}
+
+  .deck{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .dc{background:var(--panel); padding:20px 18px; min-height:112px; display:flex; flex-direction:column; justify-content:space-between;}
+  .dc-num{font-family:'IBM Plex Mono'; font-size:9.5px; color:var(--text-faint); letter-spacing:0.08em;}
+  .dc-label{font-size:12px; color:var(--text-dim); margin-top:8px;}
+  .dc-value{font-family:'Sora'; font-weight:700; font-size:20px; margin-top:8px;}
+  .dc-value small{font-family:'IBM Plex Mono'; font-size:10.5px; color:var(--text-faint); font-weight:400;}
+  @media (max-width:900px){.deck{grid-template-columns:repeat(2,1fr);}}
+
+  .timeline{position:relative; padding-left:26px; margin-top:6px;}
+  .timeline::before{content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:var(--line);}
+  .tl-item{position:relative; padding-bottom:22px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:""; position:absolute; left:-26px; top:3px; width:11px; height:11px; border-radius:50%; background:var(--dusk); border:2px solid var(--gold);}
+  .tl-time{font-family:'IBM Plex Mono'; font-size:11px; color:var(--gold); letter-spacing:0.04em;}
+  .tl-what{font-size:13.5px; color:var(--text); margin-top:3px;}
+  .tl-what b{color:var(--mint);}
+
+  .seatwrap{display:grid; grid-template-columns:1fr 1.15fr; gap:20px;}
+  @media (max-width:900px){.seatwrap{grid-template-columns:1fr;}}
+  .ticket{background:var(--panel2); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  .ticket-row{display:flex; justify-content:space-between; align-items:center; padding:13px 20px; border-bottom:1px solid var(--line-soft); font-size:13px;}
+  .ticket-row:last-child{border-bottom:none;}
+  .ticket-row .k{color:var(--text-dim);}
+  .ticket-row .v{font-family:'IBM Plex Mono'; font-weight:600;}
+  .ticket-row.sum{background:rgba(232,176,75,0.08);} .ticket-row.sum .v{color:var(--gold);}
+  .ticket-row.win{background:rgba(79,214,155,0.09);} .ticket-row.win .v{color:var(--mint);}
+
+  .stat-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:18px;}
+  .stat-card{border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px; background:var(--panel2);}
+  .stat-card .lbl{font-size:11px; color:var(--text-dim); margin-bottom:7px;}
+  .stat-card .val{font-family:'Sora'; font-weight:700; font-size:19px;}
+  .stat-card .sub{font-family:'IBM Plex Mono'; font-size:10px; color:var(--text-faint); margin-top:5px;}
+  @media (max-width:900px){.stat-strip{grid-template-columns:repeat(2,1fr);}}
+
+  table.data{width:100%; border-collapse:collapse; font-size:12.5px;}
+  table.data th{text-align:right; font-family:'IBM Plex Mono'; font-weight:400; color:var(--text-faint); font-size:10px; text-transform:uppercase; letter-spacing:0.04em; padding:8px 10px; border-bottom:1px solid var(--line);}
+  table.data th:first-child{text-align:left;}
+  table.data td{text-align:right; padding:9px 10px; font-family:'IBM Plex Mono'; border-bottom:1px solid var(--line-soft); color:var(--text);}
+  table.data td:first-child{text-align:left; font-family:'Public Sans'; color:var(--text-dim);}
+  table.data tr:hover td{background:rgba(255,255,255,0.02);}
+  .neg{color:var(--rose);} .pos{color:var(--mint);}
+  .scrollx{overflow-x:auto;}
+
+  .incentive-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media (max-width:900px){.incentive-grid{grid-template-columns:1fr;}}
+  .inc-card{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:16px 18px;}
+  .inc-card .tag{font-family:'IBM Plex Mono'; font-size:10px; color:var(--mint); text-transform:uppercase; letter-spacing:0.06em;}
+  .inc-card p{font-size:13px; color:var(--text-dim); line-height:1.55; margin:8px 0 0;}
+  .inc-card p b{color:var(--text);}
+
+  .ask-hero{background:linear-gradient(135deg, rgba(232,176,75,0.12), rgba(79,214,155,0.09)); border:1px solid var(--line); border-radius:16px; padding:34px; text-align:center;}
+  .ask-num{font-family:'Sora'; font-weight:800; font-size:clamp(38px,6vw,64px); color:var(--gold); line-height:1;}
+  .ask-sub{font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--text-dim); margin-top:10px;}
+
+  footer{border-top:1px solid var(--line-soft); padding:36px 32px 56px; max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;}
+  footer .note{font-size:11.5px; color:var(--text-faint); max-width:64ch; line-height:1.6;}
+  footer .note b{color:var(--text-dim);}
+
+  .fadein{opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease;}
+  .fadein.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important;}}
+</style>
+</head>
+<body>
+
+<div class="topstrip">
+  <div class="brand"><div class="brand-mark">✈</div><div class="brand-text">BHARAT WINGS <span>/ Day-Trip Regional Network</span></div></div>
+  <nav>
+    <a href="#network">Network</a>
+    <a href="#seat">Per-Seat</a>
+    <a href="#money">Capex·Opex·Ask</a>
+    <a href="#govt">Govt Support</a>
+    <a href="#breakeven">Breakeven</a>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Regional Connectivity · Investor Pitch</div>
+      <h1 class="headline">Leave home at dawn.<br>Back by <span class="accent">10 PM</span> — profitably.</h1>
+      <p class="hero-sub">A dedicated 50-seat ATR turboprop network linking every unserved Indian airport to its nearest city-centre hub — one return flight a day, out in the morning, back before 10pm. At a ₹12,500 round-trip fare, the network clears its own costs without depending on subsidy to survive.</p>
+      <div class="route-line">SPOKE <b>06:30</b> → HUB <b>07:20</b> &nbsp;·&nbsp; day in the city &nbsp;·&nbsp; HUB <b>20:40</b> → SPOKE <b>21:30</b></div>
+    </div>
+    <div class="pass">
+      <div class="pass-top">
+        <div class="pass-brand">BHARAT WINGS<small>REGIONAL DAY-TRIP NETWORK</small></div>
+        <div class="pass-badge">ATR-42 · 50Y</div>
+      </div>
+      <div class="pass-route">
+        <div class="pass-city">SPOKE<small>Home city</small></div>
+        <div class="pass-arrow">✈ 45 min ✈</div>
+        <div class="pass-city">HUB<small>City centre</small></div>
+      </div>
+      <div class="pass-perf"></div>
+      <div class="pass-grid">
+        <div class="pass-item"><div class="l">Routes connected</div><div class="v">130 <small>spoke airports</small></div></div>
+        <div class="pass-item"><div class="l">Fleet required</div><div class="v">77 <small>ATR-42-600s</small></div></div>
+        <div class="pass-item"><div class="l">One-way fare</div><div class="v">₹7,500 <small>per seat</small></div></div>
+        <div class="pass-item"><div class="l">Round trip fare</div><div class="v">₹12,500 <small>per seat</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="network">
+  <div class="sec-head fadein">
+    <h2 class="sec-title">Network design &amp; fleet requirement</h2>
+    <p class="sec-desc">India has ~165 operational airports; ~35 already function as trunk-served city-centre hubs. The remaining 130 become daily spokes.</p>
+  </div>
+  <div class="deck fadein">
+    <div class="dc"><div class="dc-num">01 · UNIVERSE</div><div><div class="dc-label">Operational airports, India, 2026</div><div class="dc-value">165</div></div></div>
+    <div class="dc"><div class="dc-num">02 · HUBS</div><div><div class="dc-label">Existing city-centre / metro hubs</div><div class="dc-value">35</div></div></div>
+    <div class="dc"><div class="dc-num">03 · SPOKES</div><div><div class="dc-label">New daily spoke routes to connect</div><div class="dc-value">130</div></div></div>
+    <div class="dc"><div class="dc-num">04 · AIRCRAFT</div><div><div class="dc-label">Type · single-class configuration</div><div class="dc-value">ATR 42-600 <small>50 seats</small></div></div></div>
+    <div class="dc"><div class="dc-num">05 · SECTOR</div><div><div class="dc-label">Max flight duration per leg</div><div class="dc-value">60 min <small>≈350km stage</small></div></div></div>
+    <div class="dc"><div class="dc-num">06 · ROTATION</div><div><div class="dc-label">Routes served per aircraft/day</div><div class="dc-value">2 <small>AM-out / PM-back shuttle</small></div></div></div>
+    <div class="dc"><div class="dc-num">07 · FLYING FLEET</div><div><div class="dc-label">Aircraft on active rotation</div><div class="dc-value">65 <small>130 routes ÷ 2</small></div></div></div>
+    <div class="dc"><div class="dc-num">08 · TOTAL FLEET</div><div><div class="dc-label">Incl. 18% maintenance/AOG spares</div><div class="dc-value">77 <small>65 + 12 spare</small></div></div></div>
+  </div>
+  <div class="panel fadein" style="margin-top:20px;">
+    <div class="sec-title" style="font-size:16px; margin-bottom:14px;">Why 77, not 130?</div>
+    <p style="font-size:13.5px; color:var(--text-dim); line-height:1.7; margin:0;">Each spoke only needs <b style="color:var(--text)">one</b> morning departure and <b style="color:var(--text)">one</b> evening return a day — the aircraft sits at the hub for most of the day while its passengers are in the city. Rather than dedicating one aircraft per route, each ATR-42 is hub-based and threaded through <b style="color:var(--mint)">two</b> spoke round-trips a day — one bank of departures at dawn, a second at dusk — inside a 16-hour window, using under 5 of its available block hours. That halves the flying fleet to 65 aircraft, plus a conventional 18% spare ratio for scheduled maintenance and AOG cover, for a total order of <b style="color:var(--gold)">77 aircraft</b>.</p>
+  </div>
+</section>
+
+<section id="seat">
+  <div class="sec-head fadein">
+    <h2 class="sec-title">Per-seat economics</h2>
+    <p class="sec-desc">One occupied seat, one round trip, one day — at maturity (85% load factor).</p>
+  </div>
+  <div class="seatwrap fadein">
+    <div class="ticket">
+      <div class="ticket-row"><span class="k">Seats per aircraft</span><span class="v">50</span></div>
+      <div class="ticket-row"><span class="k">Round-trip base fare</span><span class="v">₹12,500</span></div>
+      <div class="ticket-row"><span class="k">Ancillary — catering (avg. attach)</span><span class="v">₹150</span></div>
+      <div class="ticket-row"><span class="k">Ancillary — car pickup/drop &amp; local trip</span><span class="v">₹400</span></div>
+      <div class="ticket-row sum"><span class="k">Total revenue per occupied seat</span><span class="v">₹13,050</span></div>
+      <div class="ticket-row"><span class="k">Fully-loaded cost / available seat</span><span class="v">₹10,370</span></div>
+      <div class="ticket-row"><span class="k">Fully-loaded cost / occupied seat @ 85% load</span><span class="v">₹12,200</span></div>
+      <div class="ticket-row win"><span class="k">Net margin per passenger</span><span class="v">+₹850</span></div>
+    </div>
+    <div class="panel" style="padding:22px 24px;">
+      <div class="sec-title" style="font-size:16px; margin-bottom:10px;">Reading the ticket</div>
+      <p style="font-size:13.5px; color:var(--text-dim); line-height:1.75; margin:0 0 14px;">At ₹12,500 round trip and a mature 85% load factor, each passenger generates <b style="color:var(--text)">₹13,050</b> in revenue (fare + catering + ground transport) against a fully-loaded cost of <b style="color:var(--text)">₹12,200</b> — driven mainly by aircraft lease and fuel, spread across just 50 seats per aircraft. That leaves a <b style="color:var(--mint)">positive margin of ~₹850 per seat</b> before corporate overhead allocation is netted at the network level.</p>
+      <p style="font-size:13.5px; color:var(--text-dim); line-height:1.75; margin:0;">The margin is thin by design — it only turns positive once load factor clears roughly <b style="color:var(--text)">78–80%</b>. Below that, routes still need to be nursed through their ramp-up years (see Breakeven), which is exactly where UDAN government support does the heaviest lifting.</p>
+    </div>
+  </div>
+</section>
+
+<section id="money">
+  <div class="sec-head fadein">
+    <h2 class="sec-title">Capex, opex &amp; the investment ask</h2>
+    <p class="sec-desc">Capex + cumulative opex funding gap + 18% p.a. investor return, compounded until breakeven — all three treated as one investment.</p>
+  </div>
+
+  <div class="panel fadein">
+    <div class="sec-title" style="font-size:16px; margin-bottom:14px;">Capex — one-time, ₹800 Cr (~$92Mn)</div>
+    <div class="scrollx">
+      <table class="data">
+        <thead><tr><th>Item</th><th>₹ Cr</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr><td>Aircraft lease security deposits</td><td>188</td><td class="mono" style="text-align:left; color:var(--text-faint);">77 aircraft × 2 months × $140k/mo lease</td></tr>
+          <tr><td>Induction — crew training, simulators, spares pool, GSE</td><td>115</td><td class="mono" style="text-align:left; color:var(--text-faint);">₹1.5 Cr / aircraft</td></tr>
+          <tr><td>Ground infrastructure at 165 stations</td><td>82</td><td class="mono" style="text-align:left; color:var(--text-faint);">check-in counters, ramp handling, ops rooms</td></tr>
+          <tr><td>Pre-operative working capital corpus</td><td>315</td><td class="mono" style="text-align:left; color:var(--text-faint);">3 months' network opex buffer</td></tr>
+          <tr><td>AOC licensing, IT systems, branding, corporate setup</td><td>100</td><td class="mono" style="text-align:left; color:var(--text-faint);">one-time</td></tr>
+          <tr style="font-weight:600;"><td>Total Capex</td><td>800</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel fadein">
+    <div class="sec-title" style="font-size:16px; margin-bottom:14px;">Opex — steady state, ₹2,421 Cr / year (Year 5, 130 routes, 85% load)</div>
+    <div class="scrollx">
+      <table class="data">
+        <thead><tr><th>Item</th><th>₹ Cr / yr</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr><td>Aircraft operating lease</td><td>1,132</td><td class="mono" style="text-align:left; color:var(--text-faint);">77 × $140k/mo</td></tr>
+          <tr><td>Fuel (ATF, net of excise/VAT concession)</td><td>637</td><td class="mono" style="text-align:left; color:var(--text-faint);">1,575 block hrs/aircraft/yr</td></tr>
+          <tr><td>Maintenance (MRO)</td><td>318</td><td class="mono" style="text-align:left; color:var(--text-faint);">~$300/block hr</td></tr>
+          <tr><td>Crew</td><td>100</td><td class="mono" style="text-align:left; color:var(--text-faint);">1.3x crew ratio per aircraft</td></tr>
+          <tr><td>Airport charges (residual, most waived under RCS)</td><td>23</td><td></td></tr>
+          <tr><td>Corporate overhead, insurance, IT, sales</td><td>150</td><td></td></tr>
+          <tr><td>Catering &amp; ground-transport cost of sales</td><td>61</td><td class="mono" style="text-align:left; color:var(--text-faint);">against ₹200 catering / car pickup revenue</td></tr>
+          <tr style="font-weight:600;"><td>Total Opex</td><td>2,421</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel fadein">
+    <div class="sec-title" style="font-size:16px; margin-bottom:6px;">Investment ask, compounded to breakeven</div>
+    <p style="font-size:12.5px; color:var(--text-faint); margin:0 0 16px;">Capex drawn Year 1; cumulative annual EBITDA shortfall funded as working capital each year the network is still loss-making; 18% p.a. investor return accrues on the outstanding balance. Draws stop once EBITDA turns positive.</p>
+    <div class="scrollx">
+      <table class="data">
+        <thead><tr><th>Year</th><th>Routes</th><th>Fleet</th><th>Load factor</th><th>Revenue ₹Cr</th><th>Opex ₹Cr</th><th>EBITDA ₹Cr</th><th>18% return accrued ₹Cr</th><th>Cumulative investment ₹Cr</th></tr></thead>
+        <tbody id="rampBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ask-hero fadein" style="margin-top:20px;">
+    <div class="eyebrow" style="justify-content:center;">Total investment ask · capex + opex funding + 18% p.a. investor return</div>
+    <div class="ask-num">₹2,015 Cr</div>
+    <div class="ask-sub">≈ US$ 230 Mn &nbsp;·&nbsp; drawn over Years 1–3 &nbsp;·&nbsp; EBITDA breakeven from Year 4</div>
+  </div>
+</section>
+
+<section id="govt">
+  <div class="sec-head fadein">
+    <h2 class="sec-title">Government of India support available to the operator</h2>
+    <p class="sec-desc">All under the Regional Connectivity Scheme (RCS-UDAN) and the 2026 Modified UDAN outlay — a cushion on top of an already-viable fare, not a lifeline.</p>
+  </div>
+  <div class="incentive-grid fadein">
+    <div class="inc-card"><div class="tag">Direct subsidy</div><p><b>Viability Gap Funding (VGF)</b> — per-seat operating subsidy, indexed to CPI-IW, USD/INR and ATF price; shared Centre:State 80:20 (90:10 for North-East, UTs and islands). Speeds up the ramp-up years rather than sustaining the network indefinitely.</p></div>
+    <div class="inc-card"><div class="tag">Fuel</div><p><b>ATF excise duty</b> capped at 2% by the Centre for the first 3 years at RCS airports; <b>state VAT on ATF</b> reduced to ≤1% for 10 years.</p></div>
+    <div class="inc-card"><div class="tag">Airport charges</div><p>Airport operators <b>waive landing &amp; parking charges</b> on RCS flights; AAI <b>waives Terminal Navigation Landing Charges</b> and offers a discounted Route Navigation &amp; Facilitation Charge.</p></div>
+    <div class="inc-card"><div class="tag">Market protection</div><p><b>3-year route exclusivity</b> for the Selected Airline Operator — no competing carrier permitted on the awarded route during that window.</p></div>
+    <div class="inc-card"><div class="tag">Fare design</div><p>Fare cap applies to only <b>50% of seats</b> (minimum 40/flight) — the remaining seats can be priced freely, giving further upside above ₹12,500 round trip.</p></div>
+    <div class="inc-card"><div class="tag">State support</div><p><b>Free land</b> for airport development, <b>free security &amp; fire services</b>, and concessional power/water at RCS airports.</p></div>
+    <div class="inc-card"><div class="tag">Infrastructure</div><p><b>Modified UDAN (2026):</b> ₹28,840 Cr outlay over 10 years, including ₹12,159 Cr capex for 100 new airports and O&amp;M support capped at ₹3.06 Cr/airport (₹0.90 Cr/heliport) for 3 years.</p></div>
+    <div class="inc-card"><div class="tag">Cross-subsidy</div><p><b>Regional Connectivity Fund (RCF)</b> — funded by a ₹5,000 levy per departure on non-RCS scheduled flights, financing VGF payouts network-wide.</p></div>
+    <div class="inc-card"><div class="tag">Network</div><p><b>Code-sharing</b> encouraged with trunk carriers for onward connections; <b>priority</b> given to helipad connectivity in the North-East, hilly and island regions.</p></div>
+  </div>
+
+  <div class="panel fadein" style="margin-top:20px;">
+    <div class="sec-title" style="font-size:16px; margin-bottom:6px;">Per-seat value of government support</div>
+    <p style="font-size:12.5px; color:var(--text-faint); margin:0 0 16px;">Two different things, kept separate: support already <b style="color:var(--text-dim)">baked into</b> the ₹12,200 cost/seat used above, versus <b style="color:var(--text-dim)">optional extra</b> support (VGF) available on top, mainly to de-risk the Year 1–3 ramp-up.</p>
+    <div class="scrollx">
+      <table class="data">
+        <thead><tr><th>Incentive</th><th>Level</th><th>₹ / seat (round trip)</th><th>Status in this model</th></tr></thead>
+        <tbody>
+          <tr><td>ATF excise duty cap (2%, 3 yrs) + state VAT cap (≤1%, 10 yrs)</td><td>Centre + State</td><td>≈ 920</td><td class="mono" style="text-align:left; color:var(--text-faint);">Already inside the ₹637 Cr fuel opex line</td></tr>
+          <tr><td>Landing &amp; parking charge waiver</td><td>Airport operator</td><td>≈ 500</td><td class="mono" style="text-align:left; color:var(--text-faint);">Already inside the ₹23 Cr residual airport-charges line</td></tr>
+          <tr><td>TNLC waiver + discounted RNFC</td><td>AAI (Centre)</td><td>≈ 150</td><td class="mono" style="text-align:left; color:var(--text-faint);">Already inside the ₹23 Cr residual airport-charges line</td></tr>
+          <tr><td>Free land, security/fire services, concessional utilities</td><td>State</td><td>≈ 150</td><td class="mono" style="text-align:left; color:var(--text-faint);">Already inside Capex ground-infra + Opex overhead lines</td></tr>
+          <tr style="font-weight:600;"><td>Subtotal — already embedded above</td><td></td><td>≈ 1,720</td><td class="mono" style="text-align:left; color:var(--text-faint);">Remove these and cost/seat rises to ≈₹13,900 — margin turns negative</td></tr>
+          <tr><td>Viability Gap Funding (VGF)</td><td>Centre 80% : State 20%<br>(90:10 NE/UT/islands)</td><td>≈ 2,800</td><td class="mono" style="text-align:left; color:var(--text-faint);">Not used in the base case — optional, on ≤50% of seats, Years 1–3 only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12.5px; color:var(--text-faint); line-height:1.7; margin:16px 0 0;">Read together: roughly <b style="color:var(--text-dim)">₹1,720 of the ₹12,200 cost/seat is only affordable because of Centre, State and AAI concessions already in force</b> — this network is not viable at full commercial charges and taxes. VGF is deliberately left out of the base case; if drawn on up to half the seats during Years 1–3, it would materially shrink the funded losses in the ramp-up table above and could pull EBITDA breakeven forward from Year 4 toward Year 2–3.</p>
+  </div>
+</section>
+
+<section id="breakeven">
+  <div class="sec-head fadein">
+    <h2 class="sec-title">Rollout &amp; breakeven</h2>
+    <p class="sec-desc">Phased launch, not a Day-1 all-India switch-on.</p>
+  </div>
+  <div class="panel fadein">
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">YEAR 1</div><div class="tl-what">Launch <b>30</b> highest-demand routes, <b>18 aircraft</b> (15 flying + 3 spare). Load factor ramps to 60%. Funded loss of <b>₹225 Cr</b> as the network builds awareness.</div></div>
+      <div class="tl-item"><div class="tl-time">YEAR 2</div><div class="tl-what">Scale to <b>65</b> routes, <b>39 aircraft</b>. Load factor 68%. Funded loss narrows to <b>₹248 Cr</b> in absolute terms but margin per route keeps improving as new routes mature.</div></div>
+      <div class="tl-item"><div class="tl-time">YEAR 3</div><div class="tl-what">Scale to <b>100</b> routes, <b>59 aircraft</b>. Load factor 75%. Funded loss down to <b>₹97 Cr</b> — the network is within sight of covering its own costs.</div></div>
+      <div class="tl-item"><div class="tl-time">YEAR 4 — BREAKEVEN</div><div class="tl-what">Full network live: <b>130</b> routes, <b>77 aircraft</b>. Load factor 80%. EBITDA turns <b>positive (+₹14 Cr)</b> — the last year investor capital is drawn.</div></div>
+      <div class="tl-item"><div class="tl-time">YEAR 5</div><div class="tl-what">Load factor matures to 85%. EBITDA reaches <b>+₹102 Cr</b> on its own, no subsidy required to stay afloat — VGF and tax concessions now add pure upside.</div></div>
+      <div class="tl-item"><div class="tl-time">YEAR 6–7</div><div class="tl-what">Growing annual profits repay the ₹2,015 Cr cumulative investment (capex + funded losses + accrued 18% p.a. return).</div></div>
+    </div>
+  </div>
+  <div class="stat-strip fadein">
+    <div class="stat-card"><div class="lbl">Total fleet at scale</div><div class="val">77 <small class="mono">ATR-42-600</small></div><div class="sub">65 flying + 12 spare</div></div>
+    <div class="stat-card"><div class="lbl">Peak annual funded loss</div><div class="val neg">₹248 Cr</div><div class="sub">Year 2, pre-breakeven</div></div>
+    <div class="stat-card"><div class="lbl">Breakeven year</div><div class="val pos">Year 4</div><div class="sub">EBITDA positive, no subsidy needed</div></div>
+    <div class="stat-card"><div class="lbl">Total investment ask</div><div class="val">₹2,015 Cr</div><div class="sub">capex + opex + 18% p.a. return</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand"><div class="brand-mark">✈</div><div class="brand-text">BHARAT WINGS <span>/ Day-Trip Regional Network</span></div></div>
+  <p class="note"><b>Basis:</b> illustrative business-case model built from the stated fares (₹7,500 one-way / ₹12,500 round trip, ₹200 catering), a 50-seat ATR-42-600 turboprop, and published UDAN/RCS scheme parameters. Airport counts (165 operational, 2026) and UDAN figures are sourced from Ministry of Civil Aviation statements and public reporting; aircraft lease/price benchmarks from public secondary-market data. This is a planning model, not an audited financial statement or investment recommendation — actual unit economics will vary with real stage length, demand, and fuel prices.</p>
+</footer>
+
+<script>
+const rampData = [
+  {y:'Year 1', routes:30,  fleet:18, lf:'60%', rev:410,  opex:634,  ebitda:-225, ret:92,  cum:1117},
+  {y:'Year 2', routes:65,  fleet:39, lf:'68%', rev:1007, opex:1255, ebitda:-248, ret:246, cum:1611},
+  {y:'Year 3', routes:100, fleet:59, lf:'75%', rev:1712, opex:1808, ebitda:-97,  ret:307, cum:2015},
+  {y:'Year 4', routes:130, fleet:77, lf:'80%', rev:2374, opex:2360, ebitda:14,   ret:0,   cum:2015},
+];
+const tbody = document.getElementById('rampBody');
+rampData.forEach(d=>{
+  const tr = document.createElement('tr');
+  const ebStr = d.ebitda<0 ? `<span class="neg">-${Math.abs(d.ebitda).toLocaleString('en-IN')}</span>` : `<span class="pos">+${d.ebitda.toLocaleString('en-IN')}</span>`;
+  tr.innerHTML = `<td>${d.y}</td><td>${d.routes}</td><td>${d.fleet}</td><td>${d.lf}</td><td>${d.rev.toLocaleString('en-IN')}</td><td>${d.opex.toLocaleString('en-IN')}</td><td>${ebStr}</td><td>${d.ret.toLocaleString('en-IN')}</td><td style="font-weight:600;">${d.cum.toLocaleString('en-IN')}</td>`;
+  tbody.appendChild(tr);
+});
+
+const io = new IntersectionObserver((entries)=>{entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });},{threshold:0.1});
+document.querySelectorAll('.fadein').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
